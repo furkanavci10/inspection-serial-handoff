@@ -2,7 +2,7 @@
 module bench_source;
     reg sys_clk=0;
     reg tx=1, oe=0, side_status=0, queue_commit=0, reset=0;
-    integer mode, divider, i, edge_count=0;
+    integer mode, divider, i, j, frames, edge_count=0;
     reg [15:0] record_no=16'hfff8;
     always #5 sys_clk=~sys_clk;
     task emit;
@@ -28,13 +28,17 @@ module bench_source;
         @(negedge sys_clk);
         oe=1;
         repeat (3) @(negedge sys_clk);
-        for (i=0;i<(mode==1?8:10);i=i+1) begin
-            side_status=(mode!=1 && i==4);
-            emit(i[7:0] ^ 8'h34);
+        frames=mode==4 ? 4 : 1;
+        for(j=0;j<frames;j=j+1) begin
+            for (i=0;i<(mode==1?8:10);i=i+1) begin
+                side_status=(mode!=1 && i==4 && j%2==0);
+                emit(i[7:0] ^ 8'h34 ^ j[7:0]);
+            end
+            if(mode==4 && j<3) repeat(6) @(negedge sys_clk);
         end
         repeat (3) @(negedge sys_clk);
         oe=0;
-        if (edge_count != (mode==1 ? 2566 : 1606)) $finish_and_return(2);
+        if (edge_count != (mode==1 ? 2566 : (mode==4 ? 6424 : 1606))) $finish_and_return(2);
         repeat (44) @(negedge sys_clk);
         reset=mode==3;
         queue_commit=mode!=3;
