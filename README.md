@@ -7,3 +7,5 @@
 `sh bench/run.sh 4` 在同一连续使能内驱动两组高速诊断和两次退让后的状态响应的等长字节。它测量线上的 6424 拍物理占用，内部业务数据由台架生成。
 
 `sh bench/run-wire.sh 1`、`sh bench/run-wire.sh 2`、`sh bench/run-wire.sh 3` 对应已有线上格式的换速请求、旧连接确认和新连接的诊断请求。每个十六进制文件按时间顺序提供线缆字节，夹具检查发送端 CRC 后把字节按 8N1 驱到引脚。波形在 `build/serial-in.vcd`。
+
+两类维修接头的时钟接到 iCE40HX8K-CT256 的 F9 和 K9。安装 Yosys 0.23、nextpnr-ice40 0.4、Icarus Verilog 11.0 后执行 `sh bench/replay-synthesized.sh`。该入口布线时钟接线样本，并用同一综合产物复跑旁路时钟停止、系统时钟持续运行和旁路恢复。
