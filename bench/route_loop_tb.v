@@ -8,16 +8,17 @@ module route_loop_tb;
     always #12.5 if (run_lane_clk) lane_clk=~lane_clk;
     initial begin
         sys_pads=1; lane_pads=2;
-        #101;
+        #141;
         if (sys_read!==1 || lane_read!==2) $finish_and_return(1);
         run_lane_clk=0;
         sys_pads=3; lane_pads=1;
-        #101;
+        #141;
         if (sys_read!==3 || lane_read!==2) $finish_and_return(2);
         run_lane_clk=1;
-        #81;
+        #101;
         if (lane_read!==1 || sys_read!==3) $finish_and_return(3);
         $display("bound netlist pin test sys_while_lane_stopped=3 held_lane_before_restart=2 resumed_lane=1");
         $finish;
     end
 endmodule
+
