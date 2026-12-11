@@ -11,3 +11,4 @@
 两类维修接头的时钟接到 iCE40HX8K-CT256 的 F9 和 K9。安装 Yosys 0.23、nextpnr-ice40 0.4、Icarus Verilog 11.0 后执行 `sh bench/replay-synthesized.sh`。该入口布线时钟接线样本，并用同一综合产物复跑旁路时钟停止、系统时钟持续运行和旁路恢复。
 
 Yosys 的离线求解器可通过脚本 bench/check-sat-tool.sh 检查。这个独立保持寄存器只用于核对工具，未包含产品行为。
+`sh bench/run-connector.sh 1` 与 `2` 模拟已带片票的两个不同旁路请求。第二个工况在首请求被接纳后立即停钟，示波记录主域诊断片仍完成、后续新片才收到新请求。夹具是现场刺激和片尾参考，未替控制器起答。
